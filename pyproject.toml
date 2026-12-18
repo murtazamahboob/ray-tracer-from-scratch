@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ray-tracer-from-scratch"
+version = "1.0.0"
+description = "Whitted-style ray tracer from scratch in pure NumPy: ray-sphere/plane intersection, Lambert + Blinn-Phong shading, hard shadows, bounded mirror reflection, deterministic grid supersampling, ASCII PPM + SVG output, and a seeded correctness/convergence benchmark. Fully offline, fictional scene defined in code, no API key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy==1.26.4"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+raytrace = "raytracer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
